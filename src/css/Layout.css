@@ -1,0 +1,414 @@
+html {
+  scroll-behavior: smooth;
+  /* Remove snap scrolling which can make transitions feel abrupt */
+  scroll-snap-type: none; 
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  /* Remove snap align for smoother scrolling */
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+header {
+  background-color: #8c8c8c;
+  padding: 1%; /* Use percentage instead of pixels */
+  color: white;
+  text-align: center;
+  width: 100vw; /* Use viewport width to ensure it occupies full browser width */
+  box-sizing: border-box;
+  left: 0;
+  right: 0;
+  margin-left: 0;
+  margin-right: 0;
+  position: sticky; /* Make header sticky */
+  top: 0;
+  z-index: 1000;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+/* New class to hide header when in home section on mobile */
+/* .hide-header {
+  transform: translateY(-100%);
+  opacity: 0;
+  height: 0; /* Add height: 0 to collapse the space 
+  padding: 0; /* Remove padding 
+  margin: 0; /* Remove margin 
+  overflow: hidden; /* Hide overflow content 
+} */
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  text-align: left;
+  font-size: 1.5em;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 40px; /* Adjust based on your header height */
+  width: auto;
+  object-fit: contain;
+}
+
+nav {
+  width: 70%;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0; /* Added to ensure no margin as well */
+  display: flex;
+  justify-content: flex-end; /* Align items to the right */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+nav ul li {
+  margin: 0 0.5%; /* Reduce spacing between items */
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5em 1em;
+  display: block;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(128, 128, 128, 0.2);
+}
+
+main {
+  flex: 1;
+  padding-left: 1%;
+  padding-right: 2%;
+  padding-top: 1%;
+  padding-bottom: 1%; /* Use percentage instead of pixels */
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+footer {
+  background-color: #8c8c8c;
+  color: #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8% 2%; /* Slightly reduced vertical padding */
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  left: 0;
+  right: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: row; /* Change to row to place items side by side */
+  align-items: center;
+  width: 100%;
+  justify-content: center; /* Center the text */
+}
+
+.footer-info p {
+  margin: 0 2% 0 0; /* Add right margin for spacing between items */
+  font-size: 0.85em; /* Made text smaller */
+  letter-spacing: 0.02em; /* Slight letter spacing for elegance */
+}
+
+.social-media {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media a {
+  margin-left: 1%; /* Use percentage instead of pixels */
+}
+
+social-media img {
+  width: 2.4%; /* Use percentage instead of pixels */
+  height: 2.4%; /* Use percentage instead of pixels */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  header, footer {
+    padding: 1%; /* Use percentage instead of pixels */
+  }
+
+  .header-container {
+    justify-content: center; /* Center the header items in mobile view */
+    flex-direction: column; /* Stack items vertically */
+  }
+  
+  .header-container > div {
+    margin-bottom: 2%; /* Add space between logo and nav in mobile view */
+    text-align: center; /* Center the text/logo */
+  }
+  
+  nav {
+    position: static; /* Keep navigation in normal flow */
+    width: 100%;
+    top: auto;
+    transform: none;
+    right: auto;
+    opacity: 1;
+    visibility: visible;
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.5em 0;
+  }
+  
+  nav ul li {
+    margin: 0.2em;
+  }
+
+  .footer-info {
+    flex-direction: row; /* Keep row direction even on mobile */
+    justify-content: center;
+    flex-wrap: wrap; /* Allow wrapping if needed on very small screens */
+  }
+
+  .footer-info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-info p {
+    font-size: 0.75em; /* Even smaller on mobile */
+    margin: 0;
+  }
+
+  .social-media {
+    justify-content: center;
+    margin-top: 1%; /* Use percentage instead of pixels */
+  }
+
+  /* Adjust scroll margin for mobile views */
+  section {
+    scroll-margin-top: 15%; /* Changed from 120px to % of viewport height */
+  }
+
+  /* Add some delayed transition effect for mobile header */
+  header {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Add some padding to main to compensate for hidden header */
+  .hide-header + main {
+    padding-top: 0;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+  
+  .mobile-toggle {
+    display: flex !important; /* Only show in mobile view */
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Hide toggle button when nav is active */
+  .mobile-toggle.active {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+  }
+  
+  .header-container {
+    justify-content: center; /* Center website name in mobile view */
+  }
+
+  .header-logo {
+    height: 30px; /* Slightly smaller on mobile */
+  }
+}
+
+/* Add smooth transition for section visibility */
+section {
+  scroll-margin-top: 5%; /* Changed from 80px to % */
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-out;
+  will-change: opacity, transform;
+}
+
+/* Add some padding to main for both mobile and desktop when header is hidden */
+.hide-header + main {
+  padding-top: 0;
+  margin-top: 0; /* Ensure no gap */
+}
+
+/* Special handling for home section when header is hidden */
+.hide-header ~ main section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Add these new styles for the mobile toggle button and side navigation */
+.mobile-toggle {
+  display: none; /* Hide by default */
+  position: fixed;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px; /* Smaller size (was 50px) */
+  height: 36px; /* Smaller size (was 50px) */
+  background-color: rgba(140, 140, 140, 0.8); /* Changed from #282c34 */
+  border: none;
+  border-radius: 50%;
+  z-index: 1100;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 7px; /* Smaller padding (was 10px) */
+  box-shadow: 0 3px 10px rgba(128, 128, 128, 0.2);
+  transition: all 0.3s ease;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 22px; /* Smaller width (was 30px) */
+  height: 3px; /* Thinner lines (was 4px) */
+  margin: 3px 0; /* Reduced spacing (was 4px) */
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.mobile-toggle.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg); /* Adjusted from 9px to 6px */
+}
+
+.mobile-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-toggle.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg); /* Adjusted from -9px to -6px */
+}
+
+.mobile-toggle:hover {
+  background-color: rgba(160, 160, 160, 1); /* Changed from #282c34 */
+}
+
+/* Special styling when in home section - make button appear behind the home content */
+.mobile-toggle.in-home {
+  opacity: 0.4;
+  background-color: rgba(140, 140, 140, 0.4); /* Changed from #282c34 */
+  z-index: 0; /* Lower z-index when in home section so it appears behind */
+}
+
+/* Updated mobile side navigation to be floating and transparent */
+.mobile-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -300px;
+  width: 250px;
+  background-color: rgba(140, 140, 140, 0.65); /* Changed from #282c34 */
+  backdrop-filter: blur(12px); /* Increased blur for frosted glass effect */
+  -webkit-backdrop-filter: blur(12px); /* For Safari support */
+  border-radius: 20px; /* Fully rounded corners on all sides for floating effect */
+  box-shadow: 0 8px 32px rgba(128, 128, 128, 0.15);
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for depth */
+  max-height: 90vh; /* Add max height to allow scrolling within the menu if needed */
+  overflow-y: auto; /* Allow scrolling within the menu */
+}
+
+.mobile-nav.open {
+  right: 15px; /* Keep some margin from the edge for floating appearance */
+}
+
+.mobile-nav ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-nav ul li {
+  margin: 10px 0;
+}
+
+.mobile-nav ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 12px 15px;
+  border-radius: 12px; /* Larger radius for menu items */
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.05); /* Very subtle background */
+}
+
+.mobile-nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.15); /* Slightly stronger on hover */
+  transform: translateX(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+/* Add styles to lock scrolling when mobile menu is open */
+body.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* Prevent scrolling on touch devices */
+}
+
+/* Add a higher z-index to the home section to ensure it's above the toggle button */
+section#home {
+  position: relative;
+  z-index: 1; /* Any positive value higher than the toggle button's z-index when in home */
+}

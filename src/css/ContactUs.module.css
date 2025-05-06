@@ -1,0 +1,125 @@
+.contactContainer {
+    padding: 4% 2%;
+    max-width: 90%;
+    margin: 0 auto;
+}
+  
+.subtitle {
+    text-align: center;
+    color: #000;
+    margin-bottom: 3%;
+}
+  
+.contactGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3%;
+    margin-top: 2%;
+    margin-right: 5%;
+}
+  
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2%;
+    margin-bottom: 2.5%;
+}
+  
+/* Updated infoCard styling to match block styling */
+.infoCard {
+    display: flex;
+    gap: 2%;
+    padding: 2.5%;
+    background-color: white;
+    border-radius: 1.5%;
+    box-shadow: 0 0.5% 1% rgba(128, 128, 128, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    align-items: center;
+    margin-bottom: 3%;
+}
+  
+.infoCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1% 2.5% rgba(128, 128, 128, 0.1);
+}
+  
+.infoCard h3 {
+    margin: 0 0 1% 0;
+    color: #000;
+    font-size: 1.3em;
+}
+  
+.infoCard p, 
+.infoCard a {
+    margin: 0;
+    color: #000;
+    text-decoration: none;
+    font-size: 1em;
+}
+  
+.infoCard a:hover {
+    color: var(--accent-color, #007bff);
+    transition: color 0.3s ease;
+}
+
+/* Optional: Add an icon container similar to service blocks */
+.infoIcon {
+    font-size: 2em;
+    color: var(--accent-color, #007bff);
+    margin-right: 4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3em;
+    height: 3em;
+    background-color: rgba(97, 218, 251, 0.1);
+    border-radius: 50%;
+}
+  
+.mapContainer {
+    border-radius: 1.5%;
+    overflow: hidden;
+    box-shadow: 0 0.5% 1% rgba(128, 128, 128, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 5%;
+    margin-bottom: 3%;
+}
+
+.mapContainer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1% 2.5% rgba(128, 128, 128, 0.1);
+}
+  
+@media (max-width: 768px) {
+    .contactGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .contactContainer {
+        padding: 2% 1%;
+    }
+}
+
+.loaderWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+  
+.mapLoader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1;
+}
+  
+.mapContainer {
+    position: relative;
+}
