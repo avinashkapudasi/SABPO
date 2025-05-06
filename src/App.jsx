@@ -34,11 +34,11 @@ function App() {
   const [currentTeamMember, setCurrentTeamMember] = useState(0);
   const autoScrollInterval = useRef(null);
   const [currentBgIndex, setCurrentBgIndex] = useState(0); // Track current background image
-  const backgroundImages = [homeImage, homeImage2, homeImage3]; // Array of background images
+  const backgroundImages = [homeImage]; //, homeImage2, homeImage3]; // Array of background images
   const bgTransitionTimer = useRef(null);
 
   useEffect(() => {
-    document.title = "Smart Approach Solutions";
+    document.title = "SA BPO";
   }, []);
 
   const teamMembers = TeamMember.fromJSONArray(teamData.team);
