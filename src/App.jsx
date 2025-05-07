@@ -10,6 +10,7 @@ import homeImage3 from './assets/home3.jpeg' // Import third background image
 import aboutImage from './assets/about.jpg' // Import about background image
 import servicesImage from './assets/services.jpg' // Import services background image
 import teamImage from './assets/team.jpg' // Import team background image
+import contactImage from './assets/contact.jpg' // Import contact background image
  
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -239,9 +240,11 @@ function App() {
                 </div>
               </div>
             </section>
-            <section id="contact">
-              <h2>Contact Us</h2>
-              <ContactUs />
+            <section id="contact" style={{ backgroundImage: `url(${contactImage})` }}>
+              <div className="contact-overlay">
+                <h2>Contact Us</h2>
+                <ContactUs />
+              </div>
             </section>
           </Layout>
         } />
