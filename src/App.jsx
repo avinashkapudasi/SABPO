@@ -7,6 +7,9 @@ import Careers from './components/Careers'
 import homeImage from './assets/home.jpeg' 
 import homeImage2 from './assets/home2.jpeg' // Import second background image
 import homeImage3 from './assets/home3.jpeg' // Import third background image
+import aboutImage from './assets/about.jpg' // Import about background image
+import servicesImage from './assets/services.jpg' // Import services background image
+import teamImage from './assets/team.jpg' // Import team background image
  
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -34,7 +37,7 @@ function App() {
   const [currentTeamMember, setCurrentTeamMember] = useState(0);
   const autoScrollInterval = useRef(null);
   const [currentBgIndex, setCurrentBgIndex] = useState(0); // Track current background image
-  const backgroundImages = [homeImage]; //, homeImage2, homeImage3]; // Array of background images
+  const backgroundImages = [homeImage, homeImage2, homeImage3]; // Array of background images
   const bgTransitionTimer = useRef(null);
 
   useEffect(() => {
@@ -133,45 +136,48 @@ function App() {
                 
               </div> */}
             </section>
-            <section id="about">
-              <h2>About Us</h2>
-              <p>Learn more about what we does the best in our Organisation.</p>
-              
-              <div className="about-blocks">
-                <div className="about-block">
-                  <div className="block-icon">
-                    <FontAwesomeIcon icon={faHeadset} />
-                  </div>
-                  <h3>24/7 Customer Support</h3>
-                  <p>We provide round-the-clock customer support services to ensure your customers always have assistance when they need it.</p>
-                </div>
+            <section id="about" style={{ backgroundImage: `url(${aboutImage})` }}>
+              <div className="about-overlay">
+                <h2>About Us</h2>
+                <p>Learn more about what we does the best in our Organisation.</p>
                 
-                <div className="about-block">
-                  <div className="block-icon">
-                    <FontAwesomeIcon icon={faChartLine} />
+                <div className="about-blocks">
+                  <div className="about-block">
+                    <div className="block-icon">
+                      <FontAwesomeIcon icon={faHeadset} />
+                    </div>
+                    <h3>24/7 Customer Support</h3>
+                    <p>We provide round-the-clock customer support services to ensure your customers always have assistance when they need it.</p>
                   </div>
-                  <h3>Performance Metrics</h3>
-                  <p>Our data-driven approach ensures high-quality service delivery with measurable results and continuous improvement.</p>
-                </div>
-                
-                <div className="about-block">
-                  <div className="block-icon">
-                    <FontAwesomeIcon icon={faGlobe} />
+                  
+                  <div className="about-block">
+                    <div className="block-icon">
+                      <FontAwesomeIcon icon={faChartLine} />
+                    </div>
+                    <h3>Performance Metrics</h3>
+                    <p>Our data-driven approach ensures high-quality service delivery with measurable results and continuous improvement.</p>
                   </div>
-                  <h3>Multilingual Support</h3>
-                  <p>Our diverse team offers support in multiple languages to help you expand your business globally with local expertise.</p>
-                </div>
-                
-                <div className="about-block">
-                  <div className="block-icon">
-                    <FontAwesomeIcon icon={faCogs} />
+                  
+                  <div className="about-block">
+                    <div className="block-icon">
+                      <FontAwesomeIcon icon={faGlobe} />
+                    </div>
+                    <h3>Multilingual Support</h3>
+                    <p>Our diverse team offers support in multiple languages to help you expand your business globally with local expertise.</p>
                   </div>
-                  <h3>Customized Solutions</h3>
-                  <p>We tailor our services to meet your specific business requirements, ensuring optimal customer satisfaction and retention.</p>
+                  
+                  <div className="about-block">
+                    <div className="block-icon">
+                      <FontAwesomeIcon icon={faCogs} />
+                    </div>
+                    <h3>Customized Solutions</h3>
+                    <p>We tailor our services to meet your specific business requirements, ensuring optimal customer satisfaction and retention.</p>
+                  </div>
                 </div>
               </div>
             </section>
-            <section id="services">
+            <section id="services" style={{ backgroundImage: `url(${servicesImage})` }}>
+              <div className="services-overlay">
                 <h2>Services</h2>
                 <p>Discover our comprehensive customer support services.</p>
                 
@@ -186,64 +192,51 @@ function App() {
                     </div>
                   ))}
                 </div>
-              </section>
-            <section id="team">
-              <h2>Our Team</h2>
-              <p>Meet our dedicated team members who make everything possible.</p>
-             
-              <div className="team-carousel-container">
-                {/* <button 
-                  className="carousel-btn prev-btn" 
-                  aria-label="Previous team member"
-                  onClick={() => navigateCarousel('prev')}
-                >
-                  <FontAwesomeIcon icon={faChevronLeft} />
-                </button> */}
-                
-                <div className="team-carousel">
-                  <div 
-                    className="team-carousel-inner" 
-                    style={{ transform: `translateX(-${currentTeamMember * 100}%)` }}
-                  >
-                    {teamMembers.map((member, index) => (
-                      <div className="team-card" key={index}>
-                        <div className="member-image">
-                          <img src={member.image} alt={member.name} />
+              </div>
+            </section>
+            <section id="team" style={{ backgroundImage: `url(${teamImage})` }}>
+              <div className="team-overlay">
+                <h2>Our Team</h2>
+                <p>Meet our dedicated team members who make everything possible.</p>
+               
+                <div className="team-carousel-container">
+                  <div className="team-carousel">
+                    <div 
+                      className="team-carousel-inner" 
+                      style={{ transform: `translateX(-${currentTeamMember * 100}%)` }}
+                    >
+                      {teamMembers.map((member, index) => (
+                        <div className="team-card" key={index}>
+                          <div className="member-image">
+                            <img src={member.image} alt={member.name} />
+                          </div>
+                          <h3>{member.name}</h3>
+                          <p className="member-role">{member.role}</p>
+                          <p className="member-desc">{member.description}</p>
+                          <div className="member-social">
+                            <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer">
+                              <FontAwesomeIcon icon={faLinkedin} />
+                            </a>
+                            <a href={member.social.twitter} target="_blank" rel="noopener noreferrer">
+                              <FontAwesomeIcon icon={faTwitter} />
+                            </a>
+                          </div>
                         </div>
-                        <h3>{member.name}</h3>
-                        <p className="member-role">{member.role}</p>
-                        <p className="member-desc">{member.description}</p>
-                        <div className="member-social">
-                          <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer">
-                            <FontAwesomeIcon icon={faLinkedin} />
-                          </a>
-                          <a href={member.social.twitter} target="_blank" rel="noopener noreferrer">
-                            <FontAwesomeIcon icon={faTwitter} />
-                          </a>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
                 
-                {/* <button 
-                  className="carousel-btn next-btn" 
-                  aria-label="Next team member"
-                  onClick={() => navigateCarousel('next')}
-                >
-                  <FontAwesomeIcon icon={faChevronRight} />
-                </button> */}
-              </div>
-              
-              <div className="carousel-indicators">
-                {teamMembers.map((_, index) => (
-                  <button 
-                    key={index}
-                    className={`carousel-indicator ${currentTeamMember === index ? 'active' : ''}`}
-                    aria-label={`Go to team member ${index + 1}`}
-                    onClick={() => jumpToTeamMember(index)}
-                  />
-                ))}
+                <div className="carousel-indicators">
+                  {teamMembers.map((_, index) => (
+                    <button 
+                      key={index}
+                      className={`carousel-indicator ${currentTeamMember === index ? 'active' : ''}`}
+                      aria-label={`Go to team member ${index + 1}`}
+                      onClick={() => jumpToTeamMember(index)}
+                    />
+                  ))}
+                </div>
               </div>
             </section>
             <section id="contact">
