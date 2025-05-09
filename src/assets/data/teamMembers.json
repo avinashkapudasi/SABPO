@@ -1,9 +1,19 @@
 {
     "team": [
       {
+        "name": "T.R.k Sharma",
+        "role": "C.E.O",
+        "description": "Sharma leads the organization's vision, strategy, and operations, ensuring sustainable growth and success. Responsible for making major corporate decisions, managing resources, and driving innovation, our CEO fosters a high-performance culture while maintaining strong relationships with stakeholders. With expertise in leadership, financial management, and strategic planning, Sharma ensures the company remains competitive and future-focused.",
+        "image": "/assets/manager.jpg",
+        "social": {
+          "linkedin": "https://www.linkedin.com/in/amar-manager",
+          "twitter": "https://twitter.com/amarOPS"
+        }
+      },
+      {
         "name": "Amar Raju",
         "role": "Board of directors ",
-        "description": "With the best industry experience to offer, Sharma leads our company with vision and integrity.",
+        "description": "Amar Raju, as a key member of the Board of Directors, provides strategic oversight, governance, and leadership to guide the company toward long-term success. With extensive experience and a commitment to ethical decision-making, Amar ensures accountability and compliance with corporate policies. By setting organizational goals, assessing risks, and advising the executive team, Amar plays a pivotal role in shaping the company’s vision and sustainable growth.",
         "image": "/assets/ceo.jpg",
         "social": {
           "linkedin": "https://www.linkedin.com/in/sharma-ceo",
@@ -13,22 +23,13 @@
       {
         "name": "Lanka Usha sri ",
         "role": "Managing director",
-        "description": "Usha ensures we recruit and retain the best talent to provide outstanding customer support.",
+        "description": "Usha As Managing Director, Usha leads the company’s strategic vision, operations, and overall growth, ensuring long-term success and profitability. She oversees business functions, financial performance, and corporate governance, driving innovation and efficiency while maintaining strong relationships with stakeholders. With expertise in leadership, risk management, and market positioning, Usha ensures the company remains competitive and forward-thinking in an evolving market.",
         "image": "/assets/hr.jpg",
         "social": {
           "linkedin": "https://www.linkedin.com/in/ushasri-lanka-484077199/",
           "twitter": "https://twitter.com/ushasriHR"
         }
-      },
-      {
-        "name": "T.R.k Sharma",
-        "role": "Board of directors",
-        "description": "With the best industry experience to offer, Sharma leads our company with vision and integrity.",
-        "image": "/assets/manager.jpg",
-        "social": {
-          "linkedin": "https://www.linkedin.com/in/amar-manager",
-          "twitter": "https://twitter.com/amarOPS"
-        }
       }
+      
     ]
   }

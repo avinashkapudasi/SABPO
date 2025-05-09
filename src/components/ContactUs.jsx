@@ -81,7 +81,10 @@ const ContactUs = () => {
             <Clock size={24} />
             <div>
               <h3>Working Hours</h3>
-              <p>{contactDetails.getWorkingSchedule()}</p>
+              <p>Working Days : {contactDetails.workingHours.weekdays}</p>
+              <p>
+                Holidays : {contactDetails.workingHours.weekends}
+                </p>
             </div>
           </div>
         </div>
