@@ -4,37 +4,43 @@
       "id": "customer-support-services",
       "title": "Customer Support Services",
       "description": "To establish and operate call centers providing inbound and outbound customer service, including inquiry handling, complaint resolution, and technical support.",
-      "icon": "faHeadset"
+      "icon": "faHeadset",
+      "image": "src\\assets\\customer-support.png"
     },
     {
       "id": "telemarketing-lead-generation",
       "title": "Telemarketing & Lead Generation",
       "description": "To offer sales, telemarketing, and lead generation services, assisting businesses in customer acquisition and market expansion.",
-      "icon": "faUsers"
+      "icon": "faUsers",
+      "image": "src\\assets\\telemarketing_Lead_Generation.png"
     },
     {
       "id": "business-process-outsourcing",
       "title": "Business Process Outsourcing (BPO)",
       "description": "To manage customer interactions, order processing, appointment scheduling, and other outsourced business operations for clients across various industries.",
-      "icon": "faGears"
+      "icon": "faGears",
+      "image": "src\\assets\\bpo.png"
     },
     {
       "id": "multilingual-support",
       "title": "Multilingual Support & Global Reach",
       "description": "To provide multilingual customer service solutions, enabling businesses to cater to diverse customer bases worldwide.",
-      "icon": "faGlobe"
+      "icon": "faGlobe",
+      "image": "src\\assets\\Multilingual_Support_Global Reach.png"
     },
     {
       "id": "ai-technology-integration",
       "title": "AI & Technology Integration",
       "description": "To leverage AI-powered chatbots, automated response systems, and CRM tools to enhance call center efficiency and customer satisfaction.",
-      "icon": "faRobot"
+      "icon": "faRobot",
+      "image": "src\\assets\\AI.png"
     },
     {
       "id": "training-development",
       "title": "Training & Workforce Development",
       "description": "To offer specialized training programs for call center professionals, ensuring high-quality service delivery and operational excellence.",
-      "icon": "faGraduationCap"
+      "icon": "faGraduationCap",
+      "image": "src\\assets\\AI.png"
     }
   ]
 }

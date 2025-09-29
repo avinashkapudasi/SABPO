@@ -183,7 +183,7 @@ const Layout = ({ children }) => {
               <li><a onClick={(e) => scrollToSection(e, 'home')}>Home</a></li>
               <li><a onClick={(e) => scrollToSection(e, 'about')}>About Us</a></li>
               <li><a onClick={(e) => scrollToSection(e, 'services')}>Services</a></li>
-              <li><a onClick={(e) => scrollToSection(e, 'team')}>Our Team</a></li>
+              {/* <li><a onClick={(e) => scrollToSection(e, 'team')}>Our Team</a></li> */}
               <li><Link to="/careers">Careers</Link></li>
               <li><a onClick={(e) => scrollToSection(e, 'contact')}>Contact Us</a></li>
             </ul>
@@ -212,7 +212,7 @@ const Layout = ({ children }) => {
           <li><a href="#home" onClick={(e) => scrollToSection(e, 'home')}>Home</a></li>
           <li><a href="#about" onClick={(e) => scrollToSection(e, 'about')}>About Us</a></li>
           <li><a href="#services" onClick={(e) => scrollToSection(e, 'services')}>Services</a></li>
-          <li><a href="#team" onClick={(e) => scrollToSection(e, 'team')}>Our Team</a></li>
+          {/* <li><a href="#team" onClick={(e) => scrollToSection(e, 'team')}>Our Team</a></li> */}
           <li><Link to="/careers">Careers</Link></li>
           <li><a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Contact Us</a></li>
         </ul>

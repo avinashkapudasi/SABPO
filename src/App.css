@@ -69,7 +69,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit:contain; /* Changed from cover to fill to prevent resizing */
+  /* Changed from cover to fill to prevent resizing */
   z-index: 0;
   filter: brightness(0.7);
   opacity: 0;
@@ -187,7 +187,7 @@
 
 /* Color Variables based on home image */
 :root {
-  --primary-color: #000;
+  --primary-color: white;
   --secondary-color: #000;
   --accent-color: #61dafb;
   --light-bg: #f8f9fa;
@@ -409,6 +409,7 @@ section p {
 }
 
 .service-block {
+  padding-top: 10%;
   background-color: white;
   border-radius: 1.5%; /* Changed from 15px */
   padding: 2.5%; /* Changed from 25px */
@@ -433,6 +434,20 @@ section p {
   justify-content: center;
   width: 5em; /* Changed from 80px to em */
   height: 5em; /* Changed from 80px to em */
+  background-color: rgba(97, 218, 251, 0.1);
+  border-radius: 50%;
+}
+
+.service-icon img {
+  font-size: 2.5em;
+  /* padding-top: 10%; */
+  color: var(--accent-color);
+  margin-bottom: 5%; /* Changed from 15px */
+  display: flex;  
+  align-items: center;
+  justify-content: center;
+  width: 50em; /* Changed from 80px to em */
+  height: 2em; /* Changed from 80px to em */
   background-color: rgba(97, 218, 251, 0.1);
   border-radius: 50%;
 }
