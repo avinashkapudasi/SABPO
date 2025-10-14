@@ -4,13 +4,14 @@ import './App.css'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './Layout'
 import Careers from './components/Careers'
-import homeImage from './assets/home.jpeg' 
+import homeImage from './assets/image.png' 
 import homeImage2 from './assets/home2.jpeg' // Import second background image
 import homeImage3 from './assets/home3.jpeg' // Import third background image
-import aboutImage from './assets/about.jpg' // Import about background image
-import servicesImage from './assets/services.jpg' // Import services background image
+import aboutImage from './assets/bg.png' // Import about background image
+import servicesImage from './assets/bg.png' // Import services background image
 import teamImage from './assets/team.jpg' // Import team background image
-import contactImage from './assets/contact.jpg' // Import contact background image
+import contactImage from './assets/bg.png' // Import contact background image
+import customerSupport from './assets/customer-support.png'
  
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -38,7 +39,7 @@ function App() {
   const [currentTeamMember, setCurrentTeamMember] = useState(0);
   const autoScrollInterval = useRef(null);
   const [currentBgIndex, setCurrentBgIndex] = useState(0); // Track current background image
-  const backgroundImages = [homeImage, homeImage2, homeImage3]; // Array of background images
+  const backgroundImages = [homeImage2, homeImage]; // Array of background images
   const bgTransitionTimer = useRef(null);
 
   useEffect(() => {
@@ -140,7 +141,7 @@ function App() {
             <section id="about" style={{ backgroundImage: `url(${aboutImage})` }}>
               <div className="about-overlay">
                 <h2>About Us</h2>
-                <p>Learn more about what we does the best in our Organisation.</p>
+                {/* <p>Learn more about what we does the best in our Organisation.</p> */}
                 
                 <div className="about-blocks">
                   <div className="about-block">
@@ -180,22 +181,22 @@ function App() {
             <section id="services" style={{ backgroundImage: `url(${servicesImage})` }}>
               <div className="services-overlay">
                 <h2>Services</h2>
-                <p>Discover our comprehensive customer support services.</p>
+                {/* <p>Discover our comprehensive customer support services.</p> */}
                 
                 <div className="services-grid">
-                  {services.map((service) => (
-                    <div className="service-block" key={service.id}>
-                      <div className="service-icon">
-                        <FontAwesomeIcon icon={eval(service.icon)} />
-                      </div>
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
+                {services.map((service) => (
+                  <div className="service-block" key={service.id}>
+                    <div className="service-icon">
+                      <img src={service.image} alt={service.title} />
                     </div>
-                  ))}
-                </div>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
+                ))}
+              </div>
               </div>
             </section>
-            <section id="team" style={{ backgroundImage: `url(${teamImage})` }}>
+            {/* <section id="team" style={{ backgroundImage: `url(${teamImage})` }}>
               <div className="team-overlay">
                 <h2>Our Team</h2>
                 <p>Meet our dedicated team members who make everything possible.</p>
@@ -239,7 +240,7 @@ function App() {
                   ))}
                 </div>
               </div>
-            </section>
+            </section> */}
             <section id="contact" style={{ backgroundImage: `url(${contactImage})` }}>
               <div className="contact-overlay">
                 <h2>Contact Us</h2>
